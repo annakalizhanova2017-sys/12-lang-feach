@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam: The Design Features of Language</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f0f2f5;
+            user-select: none; /* Disables copy-pasting */
+        }
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        h1 {
+            color: #1a1a1a;
+            text-align: center;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .warning-banner {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+        }
+        .warning-icon {
+            font-size: 24px;
+            margin-right: 15px;
+        }
+        .student-info {
+            background-color: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin-bottom: 40px;
+        }
+        .student-info label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #555;
+        }
+        .student-info input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .question-block {
+            margin-bottom: 30px;
+            padding: 25px;
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            background-color: #fff;
+        }
+        .question-text {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+        .options label {
+            display: flex;
+            align-items: flex-start;
+            padding: 10px;
+            margin-bottom: 5px;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+        }
+        .options label:hover {
+            background-color: #f8f9fa;
+        }
+        .options input {
+            margin-right: 12px;
+            margin-top: 5px;
+        }
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 40px;
+            transition: background 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #004494;
+        }
+        
+        /* Lockout Screen Styles */
+        #lockout-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.96);
+            color: white;
+            z-index: 9999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Lockout Overlay -->
+<div id="lockout-overlay">
+    <div style="font-size: 60px; margin-bottom: 20px;">🚫</div>
+    <h1>TEST LOCKED</h1>
+    <p style="font-size: 1.2em; max-width: 600px;">You navigated away from the exam page. This action has been logged.</p>
+    <p>Your score is recorded as: <strong>0</strong></p>
+    <button onclick="submitViolation()" style="padding: 15px 30px; margin-top: 20px; background: #dc3545; color: white; border: none; font-size: 16px; cursor: pointer;">Acknowledge & Submit</button>
+</div>
+
+<div class="container">
+    <h1>Design Features of Language Assessment</h1>
+
+    <div class="warning-banner">
+        <span class="warning-icon">⚠️</span>
+        <div>
+            <strong>Strict Exam Conditions:</strong> 
+            This page utilizes page-visibility detection. If you switch tabs, minimize the browser, or open another application, the test will immediately lock and a score of 0 will be submitted.
+        </div>
+    </div>
+
+    <!-- Formspree Integration -->
+    <form id="examForm" action="https://formspree.io/f/mgollyne" method="POST">
+        
+        <!-- Hidden Tracking Fields -->
+        <input type="hidden" name="score_result" id="score_input">
+        <input type="hidden" name="violation_status" id="violation_input" value="None">
+
+        <div class="student-info">
+            <label for="fullName">Student Full Name:</label>
+            <input type="text" id="fullName" name="student_name" placeholder="Enter your full name required for grading" required>
+        </div>
+
+        <!-- Q1 Spontaneous Use -->
+        <div class="question-block">
+            <div class="question-text">1. According to Cook (2009), "Spontaneous Use" encompasses two aspects. Which pair correctly identifies them?</div>
+            <div class="options">
+                <label><input type="radio" name="q1" value="A"> Spontaneous evolution and spontaneous decay.</label>
+                <label><input type="radio" name="q1" value="B"> Spontaneous acquisition (without coercion) and spontaneous use (without practical necessity).</label>
+                <label><input type="radio" name="q1" value="C"> Spontaneous phonology (sounds) and spontaneous graphology (writing).</label>
+                <label><input type="radio" name="q1" value="D"> Spontaneous emotion and spontaneous logic.</label>
+            </div>
+        </div>
+
+        <!-- Q2 Turn Taking -->
+        <div class="question-block">
+            <div class="question-text">2. How does the source text categorize monologues (such as academic lectures) within the feature of "Turn Taking"?</div>
+            <div class="options">
+                <label><input type="radio" name="q2" value="A"> They are evidence that turn taking is not a design feature of language.</label>
+                <label><input type="radio" name="q2" value="B"> They are the primary form of communication, while conversation is secondary.</label>
+                <label><input type="radio" name="q2" value="C"> They are exceptions marked by elaborate social conventions, reinforcing that alternation is the norm.</label>
+                <label><input type="radio" name="q2" value="D"> They are identical to writing and therefore do not count as speech.</label>
+            </div>
+        </div>
+
+        <!-- Q3 Redundancy -->
+        <div class="question-block">
+            <div class="question-text">3. "Redundancy" suggests that language is not the most economical system. Besides providing a failsafe against noise, what other function does the text attribute to redundancy?</div>
+            <div class="options">
+                <label><input type="radio" name="q3" value="A"> It fulfills social functions, such as indicating politeness or respect.</label>
+                <label><input type="radio" name="q3" value="B"> It allows for rapid acceleration of speech patterns.</label>
+                <label><input type="radio" name="q3" value="C"> It helps distinguish between vowels and consonants.</label>
+                <label><input type="radio" name="q3" value="D"> It eliminates the need for grammatical rules in 'pro-drop' languages.</label>
+            </div>
+        </div>
+
+        <!-- Q4 Displacement -->
+        <div class="question-block">
+            <div class="question-text">4. Which grammatical device is explicitly mentioned in the text as a mechanism that enables the precision of "Displacement"?</div>
+            <div class="options">
+                <label><input type="radio" name="q4" value="A"> Onomatopoeia.</label>
+                <label><input type="radio" name="q4" value="B"> Embedded prepositional phrases.</label>
+                <label><input type="radio" name="q4" value="C"> Irregular verb conjugations.</label>
+                <label><input type="radio" name="q4" value="D"> The subjunctive mood.</label>
+            </div>
+        </div>
+
+        <!-- Q5 Dual Structure -->
+        <div class="question-block">
+            <div class="question-text">5. "Dual Structure" posits that language exists on two levels. What characterizes the units on the first level (phonemes)?</div>
+            <div class="options">
+                <label><input type="radio" name="q5" value="A"> They are meaningful in themselves (e.g., words).</label>
+                <label><input type="radio" name="q5" value="B"> They are meaningless units that vary in pronunciation but maintain a single identity.</label>
+                <label><input type="radio" name="q5" value="C"> They are infinite in number for every language.</label>
+                <label><input type="radio" name="q5" value="D"> They are visual symbols rather than acoustic sounds.</label>
+            </div>
+        </div>
+
+        <!-- Q6 Discreteness -->
+        <div class="question-block">
+            <div class="question-text">6. How does "Discreteness" distinguish linguistic signs from paralinguistic signs (like a smile or a bark)?</div>
+            <div class="options">
+                <label><input type="radio" name="q6" value="A"> Linguistic signs are absolute (either/or), whereas paralinguistic signs are graded (more/less).</label>
+                <label><input type="radio" name="q6" value="B"> Linguistic signs are louder than paralinguistic signs.</label>
+                <label><input type="radio" name="q6" value="C"> Linguistic signs are universal, whereas paralinguistic signs are culture-specific.</label>
+                <label><input type="radio" name="q6" value="D"> There is no distinction; both operate on a continuum.</label>
+            </div>
+        </div>
+
+        <!-- Q7 Semanticity -->
+        <div class="question-block">
+            <div class="question-text">7. "Semanticity" is defined as the property where linguistic units:</div>
+            <div class="options">
+                <label><input type="radio" name="q7" value="A"> Follow strict syntactic structures.</label>
+                <label><input type="radio" name="q7" value="B"> Mimic the sound of the object they describe.</label>
+                <label><input type="radio" name="q7" value="C"> Refer to entities, ideas, or states of affairs outside of themselves.</label>
+                <label><input type="radio" name="q7" value="D"> Can be seamlessly translated into any other language.</label>
+            </div>
+        </div>
+
+        <!-- Q8 Arbitrariness -->
+        <div class="question-block">
+            <div class="question-text">8. The text cites "onomatopoeia" (e.g., 'tick', 'miaow') in relation to "Arbitrariness". What conclusion is drawn?</div>
+            <div class="options">
+                <label><input type="radio" name="q8" value="A"> Onomatopoeia proves that language is not arbitrary.</label>
+                <label><input type="radio" name="q8" value="B"> Onomatopoeia is the dominant feature of all primitive languages.</label>
+                <label><input type="radio" name="q8" value="C"> Even onomatopoeia varies by language (e.g., Russian 'ga' vs English 'honk'), reinforcing convention.</label>
+                <label><input type="radio" name="q8" value="D"> Onomatopoeia is the only part of language that is structure-dependent.</label>
+            </div>
+        </div>
+
+        <!-- Q9 Structure Dependence -->
+        <div class="question-block">
+            <div class="question-text">9. "Structure Dependence" implies that understanding a sentence depends on:</div>
+            <div class="options">
+                <label><input type="radio" name="q9" value="A"> The linear sequence of words and the total word count.</label>
+                <label><input type="radio" name="q9" value="B"> The perception of underlying hierarchical structures (e.g., Subject-Verb-Object).</label>
+                <label><input type="radio" name="q9" value="C"> The volume and pitch of the speaker.</label>
+                <label><input type="radio" name="q9" value="D"> The memory capacity of the listener.</label>
+            </div>
+        </div>
+
+        <!-- Q10 Prevarication -->
+        <div class="question-block">
+            <div class="question-text">10. In discussing "Prevarication", what theory does Robin Dunbar (1996) propose regarding the origin of language?</div>
+            <div class="options">
+                <label><input type="radio" name="q10" value="A"> It evolved primarily to facilitate hunting coordination.</label>
+                <label><input type="radio" name="q10" value="B"> It evolved to correct grammatical errors in children.</label>
+                <label><input type="radio" name="q10" value="C"> It evolved to form competing social networks where trust and deception are key.</label>
+                <label><input type="radio" name="q10" value="D"> It evolved to allow humans to describe their dreams.</label>
+            </div>
+        </div>
+
+        <!-- Q11 Reflexivity -->
+        <div class="question-block">
+            <div class="question-text">11. Which of the following is an example of "Reflexivity" (metalanguage)?</div>
+            <div class="options">
+                <label><input type="radio" name="q11" value="A"> "Pass the salt, please."</label>
+                <label><input type="radio" name="q11" value="B"> "I am very hungry."</label>
+                <label><input type="radio" name="q11" value="C"> "The word 'chaise' is French for 'chair'."</label>
+                <label><input type="radio" name="q11" value="D"> "The sun rises in the east."</label>
+            </div>
+        </div>
+
+        <!-- Q12 Productivity -->
+        <div class="question-block">
+            <div class="question-text">12. "Productivity" involves mathematical recursion (infinite sentences). What is the second type of productivity mentioned?</div>
+            <div class="options">
+                <label><input type="radio" name="q12" value="A"> The capacity to create new items (creativity/lexical coinage), often breaking rules.</label>
+                <label><input type="radio" name="q12" value="B"> The capacity to produce writing systems.</label>
+                <label><input type="radio" name="q12" value="C"> The capacity to learn a second language after puberty.</label>
+                <label><input type="radio" name="q12" value="D"> The capacity to speak without pausing.</label>
+            </div>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="calculateAndConfirm()">Submit Exam</button>
+    </form>
+</div>
+
+<script>
+    // --- Anti-Cheating Logic ---
+    let cheatingDetected = false;
+
+    document.addEventListener("visibilitychange", function() {
+        if (document.hidden && !cheatingDetected) {
+            handleCheating();
+        }
+    });
+
+    function handleCheating() {
+        cheatingDetected = true;
+        document.getElementById('lockout-overlay').style.display = 'flex';
+        document.getElementById('violation_input').value = "YES - Tab Switch Detected";
+        document.getElementById('score_input').value = "0 / 12";
+        // Disable scroll
+        document.body.style.overflow = 'hidden';
+    }
+
+    function submitViolation() {
+        // Submit the form with 0 score and violation flag
+        document.getElementById('examForm').submit();
+    }
+
+    // --- Grading Logic ---
+    function calculateAndConfirm() {
+        if (cheatingDetected) return;
+
+        const nameField = document.getElementById('fullName');
+        if (!nameField.value.trim()) {
+            alert("You must enter your full name.");
+            return;
+        }
+
+        // Correct Answers Key
+        const key = {
+            q1: 'B', // Spontaneous Use
+            q2: 'C', // Turn Taking
+            q3: 'A', // Redundancy
+            q4: 'B', // Displacement
+            q5: 'B', // Dual Structure
+            q6: 'A', // Discreteness
+            q7: 'C', // Semanticity
+            q8: 'C', // Arbitrariness
+            q9: 'B', // Structure Dependence
+            q10: 'C', // Prevarication
+            q11: 'C', // Reflexivity
+            q12: 'A'  // Productivity
+        };
+
+        let score = 0;
+        const form = document.getElementById('examForm');
+        const formData = new FormData(form);
+
+        for (let q in key) {
+            if (formData.get(q) === key[q]) {
+                score++;
+            }
+        }
+
+        // Store score in hidden field
+        const scoreString = `${score} / 12`;
+        document.getElementById('score_input').value = scoreString;
+
+        // Display Score to Student (No correct answers shown)
+        let percent = Math.round((score / 12) * 100);
+        let msg = `Exam Completed.\n\nScore: ${score} / 12 (${percent}%).\n\nClick OK to submit your result to the instructor.`;
+        
+        if (confirm(msg)) {
+            form.submit();
+        }
+    }
+</script>
+
+</body>
+</html>
